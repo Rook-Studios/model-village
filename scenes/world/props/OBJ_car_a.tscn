@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://m8tovwwip2hd"]
+
+[ext_resource type="PackedScene" uid="uid://3rtbjlykssek" path="res://assets/models/props/OBJ_car_a.glb" id="1_ktg5o"]
+[ext_resource type="Material" uid="uid://b4fxk88qeo4eq" path="res://resources/shaders/SHM_car_colour.tres" id="2_ew45j"]
+
+[node name="OBJ_car_a" unique_id=139522978 instance=ExtResource("1_ktg5o")]
+
+[node name="GEO_body" parent="." index="0" unique_id=994824106]
+surface_material_override/0 = ExtResource("2_ew45j")

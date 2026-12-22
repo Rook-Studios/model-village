@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://brbph2xmqsecx"]
+
+[ext_resource type="PackedScene" uid="uid://dwyo8a04f71gq" path="res://assets/models/buildings/OBJ_cafe.glb" id="1_wo26i"]
+[ext_resource type="PackedScene" uid="uid://b4ufr1c1sm221" path="res://assets/models/props/OBJ_outside_chair.glb" id="2_55yh2"]
+[ext_resource type="PackedScene" uid="uid://diupvtwals6in" path="res://assets/models/props/OBJ_outside_table.glb" id="3_doh5s"]
+
+[node name="OBJ_cafe" unique_id=488813644 instance=ExtResource("1_wo26i")]
+
+[node name="GEO_windows" parent="." index="2" unique_id=162719875]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="OBJ_outside_chair" parent="." index="3" unique_id=355849129 instance=ExtResource("2_55yh2")]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 9.68889, 0.7070329, 10.899823)
+
+[node name="OBJ_outside_chair2" parent="." index="4" unique_id=634664695 instance=ExtResource("2_55yh2")]
+transform = Transform3D(-0.99998903, 0, 0.00467743, 0, 0.9, 0, -0.00467743, 0, -0.99998903, 4.931597, 0.7070329, 11.089493)
+
+[node name="OBJ_outside_table" parent="." index="5" unique_id=1066377393 instance=ExtResource("3_doh5s")]
+transform = Transform3D(-3.6367872e-08, 0, 0.83199996, 0, 0.74999994, 0, -0.83199996, 0, -3.6367872e-08, 7.140589, 0.9860917, 10.960293)
+
+[node name="OBJ_outside_chair3" parent="." index="6" unique_id=776152338 instance=ExtResource("2_55yh2")]
+transform = Transform3D(0.8660253, 0, -0.5, 0, 0.8999999, 0, 0.5, 0, 0.8660253, 2.0450735, 0.7070339, 11.893545)
+
+[node name="OBJ_outside_chair4" parent="." index="7" unique_id=1167140122 instance=ExtResource("2_55yh2")]
+transform = Transform3D(-0.8636772, 0, 0.50404537, 0, 0.9, 0, -0.50404537, 0, -0.8636772, -2.1696978, 0.7070339, 9.679158)
+
+[node name="OBJ_outside_table2" parent="." index="8" unique_id=1189322974 instance=ExtResource("3_doh5s")]
+transform = Transform3D(0.41599995, 0, 0.7205331, 0, 0.7499999, 0, -0.7205331, 0, 0.41599995, -0.19205463, 0.9860926, 10.671764)
+
+[editable path="OBJ_outside_chair"]
+[editable path="OBJ_outside_chair2"]
+[editable path="OBJ_outside_table"]
+[editable path="OBJ_outside_chair3"]
+[editable path="OBJ_outside_chair4"]
+[editable path="OBJ_outside_table2"]

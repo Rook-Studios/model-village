@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://ehkenujrlvyp"]
+
+[ext_resource type="Theme" uid="uid://1twlfpukgswc" path="res://resources/ui_themes/UI_theme_main.tres" id="1_5t677"]
+[ext_resource type="Script" uid="uid://cxywqhq1aus32" path="res://scripts/core/SCR_title_screen.gd" id="1_wo0kd"]
+[ext_resource type="Texture2D" uid="uid://p4cfd64exoyy" path="res://assets/ui/UI_logo_no_bg.png" id="3_3umfq"]
+[ext_resource type="Texture2D" uid="uid://bk3n2p32bks0w" path="res://assets/textures/environment/TEX_skybox.png" id="3_bl6gl"]
+[ext_resource type="Texture2D" uid="uid://dxules4gwpdtn" path="res://assets/ui/UI_logo_no_bg_512.png" id="5_a1nl2"]
+
+[node name="TitleScreen" type="Control" unique_id=1598461813]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5t677")
+script = ExtResource("1_wo0kd")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1999588032]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.99999
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.3629023)
+mouse_filter = 2
+texture = ExtResource("3_bl6gl")
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1241548536]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = 121.0
+offset_right = 128.0
+offset_bottom = 361.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGameButton" type="Button" parent="VBoxContainer" unique_id=185442563]
+custom_minimum_size = Vector2(256, 48)
+layout_mode = 2
+text = "New Game"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1555753520]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=702389705]
+visible = false
+custom_minimum_size = Vector2(256, 48)
+layout_mode = 2
+text = "Continue"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1096270644]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1737972480]
+custom_minimum_size = Vector2(256, 48)
+layout_mode = 2
+text = "Quit"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=412900276]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -384.0
+offset_right = 512.0
+offset_bottom = 384.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(512, 384)
+texture = ExtResource("3_3umfq")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=674747027]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -261.0
+offset_right = 256.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_a1nl2")
+
+[node name="Label" type="Label" parent="." unique_id=69632735]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 239.0
+offset_top = -137.0
+offset_right = 435.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.92941177, 0.89411765, 0.73333335, 1)
+text = "very professional
+title screen"
+horizontal_alignment = 1

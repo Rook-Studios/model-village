@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cyqcab48agupb"]
+
+[ext_resource type="Script" uid="uid://nc742x86cd58" path="res://scripts/interactions/SCR_npc_interactable.gd" id="1_mrlfg"]
+[ext_resource type="Resource" uid="uid://bms15iav5pfu0" path="res://resources/dialogue/DIA_test_npc.dialogue" id="2_yec8g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yec8g"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tghlo"]
+
+[node name="NPC_Test" type="Area3D" unique_id=1068660453]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_mrlfg")
+dialogue_resource = ExtResource("2_yec8g")
+interaction_text = "Talk"
+interaction_priority = 10
+metadata/_custom_type_script = "uid://nc742x86cd58"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2010024941]
+shape = SubResource("CapsuleShape3D_yec8g")
+
+[node name="Visuals" type="Node3D" parent="CollisionShape3D" unique_id=176320631]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D/Visuals" unique_id=202703527]
+mesh = SubResource("CapsuleMesh_tghlo")

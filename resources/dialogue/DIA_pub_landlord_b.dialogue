@@ -1,0 +1,23 @@
+# gary.dialogue
+
+~ start
+
+if GameState.is_favour_completed(npc_favour_id):
+	% Gary: Hello again, son. Thanks for finding that bloody key. Liz won't let me near it now, and to be fair I don't really blame her.
+	% Gary: I need to get these glasses checked. Stuff keeps disappearing and it's been my fault too often for it to be accidental.
+	=> END
+
+if GameState.is_favour_active(npc_favour_id):
+	Gary: Any luck with that key? I dread to think what she'll do if it's not found by the time that beer delivery shows up.
+	=> END
+
+Gary: [#portrait=happy] Oh, hello, son. Don't mind me, I'm just having a go at the cellar door here. I've been at it for a while now, and it won't budge, so I suspect I'm wasting my time.
+Kit: Is it stuck?
+Gary: It's not stuck, it's locked. It won't open without that blasted key. The only reason I'm still down here is because Liz will shout at me if I go back to the bar.
+Kit: Where did you last have it?
+Gary: Earlier today, somewhere round the station. I go and sit there after the lunch rush because I like to listen to the announcements, and must have left it around there.
+Gary: Tell you what, I probably dropped it trying to get some change out for a ticket. I don't even go anywhere, I just need one to get through those gate thingies.
+Kit: Right, I'll...
+Gary: Go see if you can help Liz. I don't dare talk to her until this gets fixed.
+Kit: Good idea.
+=> END

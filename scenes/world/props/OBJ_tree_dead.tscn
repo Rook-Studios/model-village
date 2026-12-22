@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://3es8mmuilcom"]
+
+[ext_resource type="Texture2D" uid="uid://1fm0bfq7m51c" path="res://assets/textures/environment/TEX_tree_dead.png" id="1_idlfw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dds3s"]
+radius = 0.4501953
+height = 3.7998047
+
+[node name="OBJ_tree_dead" type="Node3D" unique_id=333939540]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1108958344]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.8928363, 0)
+shaded = true
+texture = ExtResource("1_idlfw")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1030348814]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, 0, 1.8928363, 0)
+shaded = true
+texture = ExtResource("1_idlfw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=896499850]
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=45471938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8451242, 0)
+shape = SubResource("CapsuleShape3D_dds3s")

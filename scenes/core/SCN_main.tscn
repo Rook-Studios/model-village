@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bkwgc4pg64xfb"]
+
+[ext_resource type="Script" uid="uid://rly3psf2w2sh" path="res://scripts/core/SCR_main.gd" id="1_1wcdg"]
+[ext_resource type="PackedScene" uid="uid://cf06r58x11r1f" path="res://scenes/characters/SCN_player.tscn" id="1_incmp"]
+[ext_resource type="PackedScene" uid="uid://bpn3hpcksf1ei" path="res://scenes/ui/UI_interaction_prompt.tscn" id="2_kfgnm"]
+[ext_resource type="Script" uid="uid://dgxkxvv28uxgd" path="res://scripts/ui/SCR_ui_scaler.gd" id="3_2kdd0"]
+[ext_resource type="PackedScene" uid="uid://djmcgud3vq7e3" path="res://scenes/ui/UI_journal_new.tscn" id="5_2kdd0"]
+[ext_resource type="PackedScene" uid="uid://cf68yjjjk7qe2" path="res://scenes/core/SCN_ending_screen.tscn" id="5_q6vo1"]
+[ext_resource type="PackedScene" uid="uid://tx7cf16rqdlo" path="res://scenes/ui/UI_debug_overlay.tscn" id="6_l38fj"]
+[ext_resource type="PackedScene" uid="uid://mdt1d7w0yl31" path="res://scenes/ui/UI_money_display.tscn" id="7_5pl20"]
+[ext_resource type="Script" uid="uid://bqfwkeawh54v1" path="res://scripts/ui/SCR_screen_effects.gd" id="8_2kdd0"]
+[ext_resource type="Shader" uid="uid://0l65y5ie72dm" path="res://resources/shaders/crt.gdshader" id="8_dinby"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2kdd0"]
+shader = ExtResource("8_dinby")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.10000000475
+shader_parameter/color_offset = 0.5
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[node name="Main" type="Node" unique_id=1603457947]
+script = ExtResource("1_1wcdg")
+
+[node name="GameViewport" type="SubViewport" parent="." unique_id=983397185]
+audio_listener_enable_3d = true
+size = Vector2i(640, 360)
+
+[node name="MapContainer" type="Node3D" parent="GameViewport" unique_id=1628916978]
+
+[node name="Player" parent="GameViewport" unique_id=950184806 instance=ExtResource("1_incmp")]
+
+[node name="GameplayUI" type="CanvasLayer" parent="GameViewport" unique_id=726100462]
+layer = 10
+
+[node name="UIRoot" type="Control" parent="GameViewport/GameplayUI" unique_id=94245927]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("3_2kdd0")
+reference_resolution = Vector2(960, 600)
+
+[node name="UI_InteractionPrompt" parent="GameViewport/GameplayUI/UIRoot" unique_id=283908493 instance=ExtResource("2_kfgnm")]
+layout_mode = 1
+offset_left = 300.0
+offset_top = 160.0
+offset_right = 300.0
+offset_bottom = 160.0
+
+[node name="EndingScreen" parent="GameViewport/GameplayUI/UIRoot" unique_id=1039430444 instance=ExtResource("5_q6vo1")]
+layout_mode = 1
+
+[node name="UI_DebugOverlay" parent="GameViewport/GameplayUI/UIRoot" unique_id=738407610 node_paths=PackedStringArray("player") instance=ExtResource("6_l38fj")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 256.0
+offset_bottom = 208.0
+visible_on_start = false
+player = NodePath("../../../Player")
+
+[node name="UI_Money_Display" parent="GameViewport/GameplayUI/UIRoot" unique_id=952799117 instance=ExtResource("7_5pl20")]
+layout_mode = 1
+
+[node name="JournalUI" type="CanvasLayer" parent="GameViewport" unique_id=295655714]
+
+[node name="UI_Journal" parent="GameViewport/JournalUI" unique_id=975269947 instance=ExtResource("5_2kdd0")]
+
+[node name="ScreenEffects" type="Control" parent="." unique_id=672033924 node_paths=PackedStringArray("game_viewport")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_2kdd0")
+game_viewport = NodePath("../GameViewport")
+
+[node name="RawOutput" type="TextureRect" parent="ScreenEffects" unique_id=195817939]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="CRTOverlay" type="ColorRect" parent="ScreenEffects" unique_id=1306588008]
+material = SubResource("ShaderMaterial_2kdd0")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TransitionOverlay" type="CanvasLayer" parent="." unique_id=1379242499]
+layer = 40
+
+[node name="FadeRect" type="ColorRect" parent="TransitionOverlay" unique_id=1804540188]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

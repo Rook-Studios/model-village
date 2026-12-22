@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://dhhm5yx1xsii8"]
+
+[ext_resource type="Script" uid="uid://cvgofx2rp1tpk" path="res://scripts/maps/SCR_game_map.gd" id="1_gusht"]
+[ext_resource type="PackedScene" uid="uid://ba21cwgdptn6j" path="res://scenes/world/OBJ_map_exit.tscn" id="1_vq6gx"]
+[ext_resource type="PackedScene" uid="uid://mufqwuexnhid" path="res://scenes/world/OBJ_ending_interactable.tscn" id="4_llh4w"]
+[ext_resource type="Resource" uid="uid://vkx5caj12v1w" path="res://resources/dialogue/DIA_wa_requester.dialogue" id="5_4o0b3"]
+[ext_resource type="PackedScene" uid="uid://cyqcab48agupb" path="res://scenes/characters/NPC_test.tscn" id="5_gusht"]
+[ext_resource type="Resource" uid="uid://bl03yv8e5rytp" path="res://resources/dialogue/DIA_wa_recipient.dialogue" id="6_4o0b3"]
+[ext_resource type="Resource" uid="uid://dju3fdf2k24kw" path="res://resources/dialogue/DIA_moo_requester.dialogue" id="7_leqfo"]
+[ext_resource type="Resource" uid="uid://dykeuscegbl0f" path="res://resources/dialogue/DIA_moo_A.dialogue" id="8_trsdn"]
+[ext_resource type="Resource" uid="uid://d1j8mmqd8ah3e" path="res://resources/dialogue/DIA_moo_B.dialogue" id="9_8h6c0"]
+[ext_resource type="Resource" uid="uid://bw1wsq45jbcc6" path="res://resources/dialogue/DIA_moo_C.dialogue" id="10_otb5g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u18ot"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vq6gx"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_llh4w"]
+size = Vector3(5, 2, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gusht"]
+size = Vector3(5, 2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4o0b3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_leqfo"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wve6v"]
+radius = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_u18ot"]
+radius = 1.0
+height = 2.0
+
+[node name="TestMovement" type="Node3D" unique_id=859997481]
+script = ExtResource("1_gusht")
+map_id = &"test_movement"
+music_id = &"game_theme"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=913323000]
+transform = Transform3D(1, 0, 0, 0, -0.6581902, 0.75285167, 0, -0.75285167, -0.6581902, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1847691845]
+
+[node name="EntryPoints" type="Node3D" parent="." unique_id=997362795]
+
+[node name="default" type="Marker3D" parent="EntryPoints" unique_id=1470001811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9008635, 4.0993814, 5.7401986)
+
+[node name="test_interior_door" type="Marker3D" parent="EntryPoints" unique_id=2028222291]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.466505, 0.9560063, -8.511256)
+
+[node name="ExitPoints" type="Node3D" parent="." unique_id=187192979]
+
+[node name="ExitToInterior" parent="ExitPoints" unique_id=259572638 instance=ExtResource("1_vq6gx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.750356, 1.000001, -5.5441723)
+destination_map_id = &"test_interior"
+destination_entry_id = &"front_door"
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=18746707]
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1307458921]
+shape = SubResource("BoxShape3D_u18ot")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1647222527]
+mesh = SubResource("BoxMesh_vq6gx")
+
+[node name="HighPlatform" type="StaticBody3D" parent="." unique_id=230759059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4555683, 3.193335, 3.5925426)
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HighPlatform" unique_id=984096844]
+shape = SubResource("BoxShape3D_llh4w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HighPlatform" unique_id=176752788]
+mesh = SubResource("BoxMesh_gusht")
+
+[node name="LowPlatform" type="StaticBody3D" parent="." unique_id=704695502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88959265, 0.8603258, 5.5013385)
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LowPlatform" unique_id=1902822934]
+shape = SubResource("BoxShape3D_llh4w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LowPlatform" unique_id=2062435197]
+mesh = SubResource("BoxMesh_gusht")
+
+[node name="Ramp" type="StaticBody3D" parent="." unique_id=1675082172]
+transform = Transform3D(-3.4774484e-08, -2.6484347e-08, 1, -0.6058912, 0.7955475, 0, -0.7955475, -0.6058912, -4.371139e-08, 1.0063496, -0.34409428, 1.601166)
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp" unique_id=1324769666]
+shape = SubResource("BoxShape3D_llh4w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp" unique_id=1314474820]
+mesh = SubResource("BoxMesh_gusht")
+
+[node name="PushableBox" type="RigidBody3D" parent="." unique_id=1949718382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.975685, 1.2323906, -5.591045)
+collision_layer = 4
+collision_mask = 7
+mass = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushableBox" unique_id=3648657]
+shape = SubResource("BoxShape3D_4o0b3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PushableBox" unique_id=327572670]
+mesh = SubResource("BoxMesh_leqfo")
+
+[node name="PushableBox2" type="RigidBody3D" parent="." unique_id=738694245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.068287, 1.2323906, -3.6923158)
+collision_layer = 4
+collision_mask = 7
+mass = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushableBox2" unique_id=1129370564]
+shape = SubResource("BoxShape3D_4o0b3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PushableBox2" unique_id=1402252099]
+mesh = SubResource("BoxMesh_leqfo")
+
+[node name="PushableBox3" type="RigidBody3D" parent="." unique_id=125081625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.951725, 1.2323906, -5.34097)
+collision_layer = 4
+collision_mask = 7
+mass = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushableBox3" unique_id=155576909]
+shape = SubResource("BoxShape3D_4o0b3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PushableBox3" unique_id=1037411918]
+mesh = SubResource("BoxMesh_leqfo")
+
+[node name="PushableBox4" type="RigidBody3D" parent="." unique_id=966817970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9825797, 2.3185074, -4.753824)
+collision_layer = 4
+collision_mask = 7
+mass = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushableBox4" unique_id=1370319335]
+shape = SubResource("BoxShape3D_4o0b3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PushableBox4" unique_id=1391045318]
+mesh = SubResource("BoxMesh_leqfo")
+
+[node name="PushableBox5" type="RigidBody3D" parent="." unique_id=481154381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4976864, 4.963953, 2.155272)
+collision_layer = 4
+collision_mask = 7
+mass = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushableBox5" unique_id=126659206]
+shape = SubResource("BoxShape3D_4o0b3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PushableBox5" unique_id=708595185]
+mesh = SubResource("BoxMesh_leqfo")
+
+[node name="PushableBox6" type="RigidBody3D" parent="." unique_id=871782131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2381296, 4.963953, 3.4900224)
+collision_layer = 4
+collision_mask = 7
+mass = 0.1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushableBox6" unique_id=1265632709]
+shape = SubResource("BoxShape3D_4o0b3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PushableBox6" unique_id=421648731]
+mesh = SubResource("BoxMesh_leqfo")
+
+[node name="PushableBall" type="RigidBody3D" parent="." unique_id=205400878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2148104, 4.299141, -3.5702)
+collision_layer = 4
+collision_mask = 7
+mass = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushableBall" unique_id=545620994]
+shape = SubResource("SphereShape3D_wve6v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PushableBall" unique_id=1188792967]
+mesh = SubResource("SphereMesh_u18ot")
+
+[node name="NPC_Test" parent="." unique_id=1068660453 instance=ExtResource("5_gusht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.191469, 1.5, 2.1124263)
+npc_id = &"parcel_giver"
+
+[node name="EndingInteractable" parent="." unique_id=1205547419 instance=ExtResource("4_llh4w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7002945, 0.9999995, 7.918639)
+
+[node name="Requester" parent="." unique_id=2058699533 instance=ExtResource("5_gusht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5144434, 1.4999999, -5.9614096)
+npc_id = &"wa_requester"
+dialogue_resource = ExtResource("5_4o0b3")
+
+[node name="Recipient" parent="." unique_id=2133280449 instance=ExtResource("5_gusht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.328144, 1.4999999, -8.437003)
+npc_id = &"wa_recipient"
+dialogue_resource = ExtResource("6_4o0b3")
+
+[node name="moo_requester" parent="." unique_id=993446147 instance=ExtResource("5_gusht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.579815, 1.5, -1.2568407)
+npc_id = &"moo_requester"
+dialogue_resource = ExtResource("7_leqfo")
+
+[node name="moo_A" parent="." unique_id=1041754000 instance=ExtResource("5_gusht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3605552, 1.5, -1.3198849)
+npc_id = &"moo_A"
+dialogue_resource = ExtResource("8_trsdn")
+
+[node name="moo_B" parent="." unique_id=1103476820 instance=ExtResource("5_gusht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.115074, 1.5, 8.204343)
+npc_id = &"moo_B"
+dialogue_resource = ExtResource("9_8h6c0")
+
+[node name="moo_C" parent="." unique_id=1128888491 instance=ExtResource("5_gusht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1432638, 1.5, 7.7416496)
+npc_id = &"moo_C"
+dialogue_resource = ExtResource("10_otb5g")

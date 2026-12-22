@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://mufqwuexnhid"]
+
+[ext_resource type="Script" uid="uid://erx5are1e50w" path="res://scripts/interactions/SCR_final_interactable.gd" id="1_rasti"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_70t7c"]
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eo7sf"]
+height = 1.0
+
+[node name="EndingInteractable" type="Area3D" unique_id=1205547419]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_rasti")
+metadata/_custom_type_script = "uid://erx5are1e50w"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=52875509]
+shape = SubResource("CylinderShape3D_70t7c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1923348018]
+mesh = SubResource("CylinderMesh_eo7sf")

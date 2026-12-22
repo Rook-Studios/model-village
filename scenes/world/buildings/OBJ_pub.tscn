@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dy3ycyh34pb7l"]
+
+[ext_resource type="PackedScene" uid="uid://d0fddh2alg1n3" path="res://assets/models/buildings/OBJ_pub.glb" id="1_syofg"]
+
+[node name="OBJ_pub" unique_id=1066762205 instance=ExtResource("1_syofg")]

@@ -1,0 +1,50 @@
+~ start
+
+if GameState.is_favour_completed(npc_favour_id):
+	Maintenance Man: Why are you still here?
+	Kit: I don't know, I guess I just love the ambience of this maintenance yard.
+	Maintenance Man: ...sure. Just close the gate when you leave.
+	=> END
+
+if GameState.is_favour_active(npc_favour_id):
+	Maintenance Man: Any luck with my lunchbox?
+
+	- Yep!
+		if GameState.has_favour_progress(npc_favour_id, "lunchbox_found"):
+			Maintenance Man: [#portrait=happy] Oh, nice one kid! Looks like I'm eating good tonight. Where was it?
+			Kit: Out the back of the cafe, next to all the bins, for some reason.
+			Maintenance Man: Ah, surprise, surprise. That bloody cafe owner has had it out for me for years. Turns out locking him in the toilets for a whole night is "taking things too far".
+			Kit: I mean, it is a bit.
+			Maintenance Man: You don't understand, kid. Anyway, thanks for getting it back. Here's a bit of cash as a thank you. Now bugger off and leave me to my dinner.
+			$> GameState.complete_favour(npc_favour_id)
+			$> GameState.remove_item(&"lunchbox")
+			Kit: Are you not gonna take it home? ...do you live here?
+			Maintenance Man: I said go!
+			=> END
+		else:
+			Maintenance Man: Oh, brilliant! Hand it over then.
+			Kit: ...
+			Maintenance Man: You haven't found it, have you?
+			Kit: Not technically, no.
+			Maintenance Man: Get out.
+			=> END
+
+	- Nope.
+		Maintenance Man: Well go and keep looking then! Honestly, you kids are useless these days.
+		Kit: Hey, I offered to help you, old bugger. You're lucky I don't just leave you here to starve.
+		Maintenance Man: ...just go and look. It'll be somewhere on the other side of the station area.
+		=> END
+
+Maintenance Man: [#portrait=sad] Hmm, where did it go...? I swear it was upstairs... blasted thing.
+Kit: Hey! Can you stop that train? My money is on it!
+Maintenance Man: How did you get in here, kid? The gate is meant to stay locked.
+Maintenance Man: And no, I can't. Once the train has left this station, there's not much I can do about it.
+Kit: [#portrait=sad] ...but... my wallet...
+Maintenance Man: Sorry, kid. I'm a bit preoccupied at the minute anyway.
+
+- What's the matter?
+	Maintenance Man: It seems that my lunchbox has disappeared. I was doing maintenance on the other side of the station earlier, and must have left it somewhere over there.
+	Kit: [#portrait=happy] I can go look for it if you want :)
+	Maintenance Man: Thanks, kid, that'd be great. That thing has my dinner for tonight in it too.
+	$> GameState.start_favour(npc_favour_id)
+	=> END

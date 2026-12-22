@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cqwm04auxycvw"]
+
+[ext_resource type="PackedScene" uid="uid://bjkxmd5byxtb1" path="res://assets/models/props/OBJ_roundabout.glb" id="1_a0ey2"]
+
+[node name="OBJ_roundabout" unique_id=1258094275 instance=ExtResource("1_a0ey2")]
+transform = Transform3D(2, 0, 0, 0, 1.5, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="GEO_moving" parent="." index="1" unique_id=430183537]
+mass = 30.0
+angular_damp = 0.5
+
+[node name="HingeJoint3D" type="HingeJoint3D" parent="." index="2" unique_id=663021365]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.010562897, 0)
+node_a = NodePath("../GEO_main/StaticBody3D")
+node_b = NodePath("../GEO_moving")

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dd1xevuty8ljb"]
+
+[ext_resource type="PackedScene" uid="uid://ba21cwgdptn6j" path="res://scenes/world/OBJ_map_exit.tscn" id="1_7binh"]
+[ext_resource type="Script" uid="uid://cvgofx2rp1tpk" path="res://scripts/maps/SCR_game_map.gd" id="1_a8s6f"]
+[ext_resource type="PackedScene" uid="uid://cyqcab48agupb" path="res://scenes/characters/NPC_test.tscn" id="2_7binh"]
+[ext_resource type="Resource" uid="uid://d3oolh2qtqonc" path="res://resources/dialogue/DIA_test_recepient.dialogue" id="3_stqfb"]
+[ext_resource type="Resource" uid="uid://dfoouc3sgo8r2" path="res://resources/dialogue/DIA_wa_neighbour.dialogue" id="5_dd3gk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ya6vc"]
+size = Vector3(8, 1, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f41fo"]
+size = Vector3(8, 1, 3)
+
+[node name="TestInterior" type="Node3D" unique_id=2094839095]
+script = ExtResource("1_a8s6f")
+map_id = &"test_interior"
+music_id = &"title_theme"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1748298193]
+transform = Transform3D(1, 0, 0, 0, 0.6322051, 0.7748011, 0, -0.7748011, 0.6322051, 0, 0, 0)
+light_color = Color(1, 0.06666667, 1, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=774935960]
+
+[node name="EntryPoints" type="Node3D" parent="." unique_id=1604039559]
+
+[node name="default" type="Marker3D" parent="EntryPoints" unique_id=1702940256]
+transform = Transform3D(-0.052649572, 0, 0.99861306, 0, 1, 0, -0.99861306, 0, -0.052649572, -2.6823559, 0.73288774, -0.11547029)
+
+[node name="front_door" type="Marker3D" parent="EntryPoints" unique_id=639555603]
+transform = Transform3D(-0.052649572, 0, 0.99861306, 0, 1, 0, -0.99861306, 0, -0.052649572, 2.935748, 0.73288774, 0)
+
+[node name="ExitPoints" type="Node3D" parent="." unique_id=1361185360]
+
+[node name="ExitToMovementTest" parent="ExitPoints" unique_id=259572638 instance=ExtResource("1_7binh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1450334, 1.1150161, 0)
+destination_map_id = &"test_movement"
+destination_entry_id = &"test_interior_door"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=182547667]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1596936284]
+shape = SubResource("BoxShape3D_ya6vc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1656365877]
+mesh = SubResource("BoxMesh_f41fo")
+
+[node name="NPC_Test" parent="." unique_id=1068660453 instance=ExtResource("2_7binh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 0)
+npc_id = &"parcel_recipient"
+dialogue_resource = ExtResource("3_stqfb")
+
+[node name="NPC_Test2" parent="." unique_id=339163077 instance=ExtResource("2_7binh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020474195, 1.5, -1.1200931)
+npc_id = &"wa_neighbour"
+dialogue_resource = ExtResource("5_dd3gk")

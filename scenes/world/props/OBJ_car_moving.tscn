@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://0qxniqei7joj"]
+
+[ext_resource type="Script" uid="uid://dkbg27am4qx3d" path="res://scripts/props/SCR_car_moving.gd" id="1_7ulx8"]
+[ext_resource type="PackedScene" uid="uid://kaenb1mfpdn2" path="res://scenes/world/props/OBJ_car_parked.tscn" id="2_6ipnm"]
+[ext_resource type="AudioStream" uid="uid://cbrpdumrvoedq" path="res://assets/audio/sfx/SFX_car_horn.ogg" id="3_6ipnm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xgy5y"]
+size = Vector3(3.6679077, 2.9835205, 7.418701)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ulx8"]
+size = Vector3(3.3326416, 2.5457153, 7.0368195)
+
+[node name="OBJ_car_moving" type="PathFollow3D" unique_id=1813362480 node_paths=PackedStringArray("stop_sensor", "horn_player")]
+script = ExtResource("1_7ulx8")
+stop_sensor = NodePath("stop_sensor")
+horn_player = NodePath("AudioStreamPlayer3D")
+
+[node name="moving_body" type="AnimatableBody3D" parent="." unique_id=1843728030]
+collision_mask = 15
+
+[node name="OBJ_car_parked" parent="moving_body" unique_id=880842127 instance=ExtResource("2_6ipnm")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="moving_body" unique_id=1592323396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009857178, 1.3259821, -0.18249512)
+visible = false
+shape = SubResource("BoxShape3D_xgy5y")
+disabled = true
+
+[node name="stop_sensor" type="Area3D" parent="." unique_id=148896955]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="stop_sensor" unique_id=850780503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026062012, 0.77285767, 4.096099)
+shape = SubResource("BoxShape3D_7ulx8")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1579559116]
+stream = ExtResource("3_6ipnm")
+volume_db = -3.0
+pitch_scale = 1.1
+
+[editable path="moving_body/OBJ_car_parked"]
+[editable path="moving_body/OBJ_car_parked/OBJ_car_a"]

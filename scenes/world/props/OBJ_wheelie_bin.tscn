@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dpqngpnp40f8s"]
+
+[ext_resource type="PackedScene" uid="uid://din82appdf7jb" path="res://assets/models/props/OBJ_wheelie_bin.glb" id="1_3p5ms"]
+[ext_resource type="Script" uid="uid://rriqrxa5jor0" path="res://scripts/interactions/SCR_whack_reaction.gd" id="2_enjcf"]
+[ext_resource type="AudioStream" uid="uid://bgs6jdyquo8sr" path="res://assets/audio/sfx/SFX_bin_thud.ogg" id="3_enjcf"]
+
+[node name="OBJ_wheelie_bin" unique_id=1995789732 node_paths=PackedStringArray("animation_player") instance=ExtResource("1_3p5ms")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+script = ExtResource("2_enjcf")
+animation_player = NodePath("AnimationPlayer")
+animation_name = &"ANIM_bin_hit"
+sound = ExtResource("3_enjcf")

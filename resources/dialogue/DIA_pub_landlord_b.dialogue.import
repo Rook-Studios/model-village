@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cqchet5u45kla"
+path="res://.godot/imported/DIA_pub_landlord_b.dialogue-a009553f07884d1f48e2359fd3dccabd.tres"
+
+[deps]
+
+source_file="res://resources/dialogue/DIA_pub_landlord_b.dialogue"
+dest_files=["res://.godot/imported/DIA_pub_landlord_b.dialogue-a009553f07884d1f48e2359fd3dccabd.tres"]
+
+[params]
+
+defaults=true

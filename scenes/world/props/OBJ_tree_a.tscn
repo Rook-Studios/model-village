@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://rh66kjx24q6a"]
+
+[ext_resource type="PackedScene" uid="uid://bivebxiifkxaw" path="res://assets/models/props/OBJ_tree_a.glb" id="1_fw4yd"]
+
+[node name="OBJ_tree_a" unique_id=245710757 instance=ExtResource("1_fw4yd")]

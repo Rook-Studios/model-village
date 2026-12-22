@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://tx7cf16rqdlo"]
+
+[ext_resource type="Script" uid="uid://iwwcmfpyoghy" path="res://scripts/ui/SCR_debug_overlay.gd" id="1_f6183"]
+[ext_resource type="Theme" uid="uid://1twlfpukgswc" path="res://resources/ui_themes/UI_theme_main.tres" id="1_wgm7a"]
+
+[node name="UI_DebugOverlay" type="PanelContainer" unique_id=738407610]
+custom_minimum_size = Vector2(256, 96)
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 268.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme = ExtResource("1_wgm7a")
+script = ExtResource("1_f6183")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=151117113]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=181581952]
+layout_mode = 2
+
+[node name="FPSLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=783784695]
+layout_mode = 2
+text = "FPS: -"
+
+[node name="DrawCallsLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=302449615]
+layout_mode = 2
+text = "Draw Calls: -"
+
+[node name="MapLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=316837114]
+layout_mode = 2
+text = "Map: -"
+
+[node name="EntryLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1156254508]
+layout_mode = 2
+text = "Entry Point: -"
+
+[node name="PositionLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1973340775]
+layout_mode = 2
+text = "Position: -"
+
+[node name="InteractionLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1745475443]
+layout_mode = 2
+text = "Interaction: -"
+
+[node name="ControllerStatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2036760252]
+layout_mode = 2
+text = "Controller: -"
+
+[node name="ControllerNameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1224486284]
+layout_mode = 2
+text = "Device: -"

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cf68yjjjk7qe2"]
+
+[ext_resource type="Script" uid="uid://d385ujgndc188" path="res://scripts/core/SCR_ending_screen.gd" id="1_qdvsm"]
+
+[node name="EndingScreen" type="Control" unique_id=1039430444]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qdvsm")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1743428768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39215687, 0.16470589, 0.5294118, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=1040179890]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.5
+offset_top = -20.0
+offset_right = 39.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/CenterContainer" unique_id=1171688742]
+layout_mode = 2
+
+[node name="EndingLabel" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=2084935330]
+layout_mode = 2
+text = "you did it"
+horizontal_alignment = 1
+
+[node name="ReturnButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=327338483]
+layout_mode = 2
+text = "Back to Menu"

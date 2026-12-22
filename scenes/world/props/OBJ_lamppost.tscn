@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ca42d707daflb"]
+
+[ext_resource type="PackedScene" uid="uid://csiswhe16o4ca" path="res://assets/models/props/OBJ_lamppost.blend" id="1_l0uak"]
+
+[node name="OBJ_lamppost" unique_id=657541097 instance=ExtResource("1_l0uak")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." index="1" unique_id=1848611204]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, 1, 0, -1, 2.9802322e-08, 3.7965646, 12.963616, -1.1045728e-08)
+light_color = Color(1, 0.7815, 0.43, 1)
+light_energy = 20.0
+light_indirect_energy = 3.0
+spot_range = 22.0
+spot_angle = 55.0

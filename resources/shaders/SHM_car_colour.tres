@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4fxk88qeo4eq"]
+
+[ext_resource type="Shader" uid="uid://qcrw6152m3n0" path="res://resources/shaders/car_colour.gdshader" id="1_qpv4j"]
+[ext_resource type="Texture2D" uid="uid://cv8hm0m7xxcuf" path="res://assets/textures/environment/TEX_car_atlas.png" id="2_7cl4o"]
+[ext_resource type="Texture2D" uid="uid://cem5lmqt1r45g" path="res://assets/textures/environment/TEX_car_atlas_colour_mask.png" id="3_q3cfw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qpv4j")
+shader_parameter/albedo_texture = ExtResource("2_7cl4o")
+shader_parameter/colour_mask = ExtResource("3_q3cfw")
+shader_parameter/roughness = 0.7
+shader_parameter/metallic = 0.0

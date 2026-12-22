@@ -1,0 +1,467 @@
+[gd_scene format=3 uid="uid://djmcgud3vq7e3"]
+
+[ext_resource type="Script" uid="uid://dwcb2rqxqfwvm" path="res://scripts/ui/SCR_journal_new.gd" id="1_ufrsc"]
+[ext_resource type="AudioStream" uid="uid://027n01i42hdr" path="res://assets/audio/ui/UI_journal_open.ogg" id="2_3idg8"]
+[ext_resource type="Script" uid="uid://dgxkxvv28uxgd" path="res://scripts/ui/SCR_ui_scaler.gd" id="2_slhw0"]
+[ext_resource type="Theme" uid="uid://1twlfpukgswc" path="res://resources/ui_themes/UI_theme_main.tres" id="2_wkfcp"]
+[ext_resource type="AudioStream" uid="uid://c8llf52d5ta4k" path="res://assets/audio/ui/UI_journal_close.ogg" id="3_3idg8"]
+[ext_resource type="Texture2D" uid="uid://dh21xmsnrjewr" path="res://assets/ui/UI_controller_graph_ps5.png" id="6_uf54u"]
+
+[node name="UI_Journal" type="Control" unique_id=975269947]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ufrsc")
+open_sound = ExtResource("2_3idg8")
+close_sound = ExtResource("3_3idg8")
+page_turn_sound = ExtResource("2_3idg8")
+slide_duration = 0.6
+
+[node name="JournalRoot" type="Control" parent="." unique_id=327151552]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_slhw0")
+reference_resolution = Vector2(960, 600)
+
+[node name="JournalAnimatedRoot" type="Control" parent="JournalRoot" unique_id=1192295432]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -250.0
+offset_right = 380.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JournalPanel" type="PanelContainer" parent="JournalRoot/JournalAnimatedRoot" unique_id=540520216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_wkfcp")
+
+[node name="JournalMargin" type="MarginContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel" unique_id=904250347]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="JournalVBox" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin" unique_id=1033100075]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox" unique_id=1996112000]
+layout_mode = 2
+
+[node name="PreviousPageButton" type="Button" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Header" unique_id=1790687153]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = " < "
+
+[node name="PageTitle" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Header" unique_id=708194130]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FAVOURS
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextPageButton" type="Button" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Header" unique_id=464348854]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = " > "
+
+[node name="Pages" type="TabContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox" unique_id=50445464]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 3
+clip_tabs = false
+tabs_visible = false
+tab_1/title = "Favours"
+tab_2/title = "Inventory"
+tab_3/title = "Settings"
+
+[node name="ControlsPage" type="MarginContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages" unique_id=1374095905]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/ControlsPage" unique_id=1947459944]
+layout_mode = 2
+size_flags_vertical = 8
+bbcode_enabled = true
+text = "HOLD JUMP TO JUMP HIGHER"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="ControlsTexture" type="TextureRect" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/ControlsPage" unique_id=483636163]
+layout_mode = 2
+texture = ExtResource("6_uf54u")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="FavoursPage" type="MarginContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages" unique_id=608058920]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "Favours"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/FavoursPage" unique_id=452696112]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="FavoursVBox" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/FavoursPage/ScrollContainer" unique_id=1417491820]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActiveHeading" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/FavoursPage/ScrollContainer/FavoursVBox" unique_id=1307341437]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95212096, 0.92789286, 0.81555766, 1)
+theme_override_colors/font_outline_color = Color(0.21568628, 0.101960786, 0.05490196, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Active"
+
+[node name="ActiveFavours" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/FavoursPage/ScrollContainer/FavoursVBox" unique_id=1263113860]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+theme_override_colors/default_color = Color(0.9529412, 0.92941177, 0.8156863, 1)
+theme_override_colors/font_outline_color = Color(0.21568628, 0.101960786, 0.05490196, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "sdasdasdasdasda"
+fit_content = true
+scroll_active = false
+
+[node name="CompletedHeading" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/FavoursPage/ScrollContainer/FavoursVBox" unique_id=623896415]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.078431375, 0.5294118, 0.1764706, 1)
+theme_override_colors/font_outline_color = Color(0.21568628, 0.101960786, 0.05490196, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Complete"
+
+[node name="CompletedFavours" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/FavoursPage/ScrollContainer/FavoursVBox" unique_id=177535104]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+theme_override_colors/default_color = Color(0.078431375, 0.5294118, 0.1764706, 1)
+theme_override_colors/font_outline_color = Color(0.21568628, 0.101960786, 0.05490196, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "adasdasdasdad"
+fit_content = true
+scroll_active = false
+
+[node name="InventoryPage" type="MarginContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages" unique_id=862505342]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "Inventory"
+
+[node name="InventoryVBox" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage" unique_id=1520677849]
+layout_mode = 2
+
+[node name="StatusHeading" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox" unique_id=1240265228]
+layout_mode = 2
+text = "Kit"
+fit_content = true
+
+[node name="StatusHBox" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox" unique_id=283316587]
+layout_mode = 2
+
+[node name="MoneyLabel" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox/StatusHBox" unique_id=375903648]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "Money"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="ActiveFavoursLabel" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox/StatusHBox" unique_id=463625698]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "Active Favours"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="CompletedLabel" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox/StatusHBox" unique_id=874108684]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "Complete Favours"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="ItemsHeading" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox" unique_id=857073138]
+layout_mode = 2
+text = "Inventory"
+
+[node name="ItemScroll" type="ScrollContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox" unique_id=1489410814]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="ItemRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox/ItemScroll" unique_id=280728947]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ItemDetails" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox" unique_id=1785946823]
+layout_mode = 2
+
+[node name="ItemName" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox/ItemDetails" unique_id=1450441138]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="ItemDescription" type="RichTextLabel" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/InventoryPage/InventoryVBox/ItemDetails" unique_id=579605220]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="SettingsPage" type="MarginContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages" unique_id=67077250]
+layout_mode = 2
+metadata/_tab_index = 3
+metadata/_tab_name = "Settings"
+
+[node name="SettingsScroll" type="ScrollContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage" unique_id=227097855]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="SettingsGrid" type="GridContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll" unique_id=1397848789]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+
+[node name="VolumePanel" type="PanelContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid" unique_id=2061187921]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VolumeVBox" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel" unique_id=2074035930]
+layout_mode = 2
+
+[node name="VolumeHeading" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox" unique_id=1545537588]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Volume"
+
+[node name="MasterRow]" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox" unique_id=10115056]
+layout_mode = 2
+
+[node name="MasterLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox/MasterRow]" unique_id=204883650]
+layout_mode = 2
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox/MasterRow]" unique_id=401944561]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MusicRow" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox" unique_id=98510987]
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox/MusicRow" unique_id=964186898]
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox/MusicRow" unique_id=772066390]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SFX" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox" unique_id=1941414593]
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox/SFX" unique_id=1347918799]
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/VolumePanel/VolumeVBox/SFX" unique_id=1696695553]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DisplayPanel" type="PanelContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid" unique_id=1715637120]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DisplayVBox" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel" unique_id=1696875279]
+layout_mode = 2
+
+[node name="DisplayHeading" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox" unique_id=2082418577]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Display"
+
+[node name="MaxFPSRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox" unique_id=2076293590]
+layout_mode = 2
+
+[node name="MaxFPSLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/MaxFPSRow" unique_id=954953216]
+layout_mode = 2
+text = "Max FPS"
+
+[node name="MaxFPSOption" type="OptionButton" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/MaxFPSRow" unique_id=2143096870]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VSyncRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox" unique_id=666704578]
+layout_mode = 2
+
+[node name="VSyncLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/VSyncRow" unique_id=265588240]
+layout_mode = 2
+text = "VSync"
+
+[node name="VSyncToggle" type="CheckButton" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/VSyncRow" unique_id=749013251]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PixelationRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox" unique_id=2129095152]
+layout_mode = 2
+
+[node name="PixelationLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/PixelationRow" unique_id=1996351585]
+layout_mode = 2
+text = "Pixelation Level"
+
+[node name="PixelationOption" type="OptionButton" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/PixelationRow" unique_id=999287573]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CRTRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox" unique_id=419578814]
+layout_mode = 2
+
+[node name="CRTLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/CRTRow" unique_id=236151159]
+layout_mode = 2
+text = "CRT Filter"
+
+[node name="CRTToggle" type="CheckButton" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/DisplayPanel/DisplayVBox/CRTRow" unique_id=1849176657]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CameraPanel" type="PanelContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid" unique_id=452088884]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CameraVBox" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel" unique_id=698828925]
+layout_mode = 2
+
+[node name="CameraHeading" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox" unique_id=493973745]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Camera"
+
+[node name="InvertXRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox" unique_id=566933301]
+layout_mode = 2
+
+[node name="InvertXLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox/InvertXRow" unique_id=917809207]
+layout_mode = 2
+text = "Invert X Axis"
+
+[node name="InvertXToggle" type="CheckButton" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox/InvertXRow" unique_id=1625508071]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="InvertYRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox" unique_id=941469718]
+layout_mode = 2
+
+[node name="InvertYLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox/InvertYRow" unique_id=1039241291]
+layout_mode = 2
+text = "Invert Y Axis"
+
+[node name="InvertYToggle" type="CheckButton" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox/InvertYRow" unique_id=1960668376]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SensitivityRow" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox" unique_id=897767519]
+layout_mode = 2
+
+[node name="SensitivityLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox/SensitivityRow" unique_id=957248074]
+layout_mode = 2
+text = "Sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/CameraPanel/CameraVBox/SensitivityRow" unique_id=1450700864]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.2
+max_value = 5.0
+step = 0.05
+value = 1.0
+
+[node name="AccessibilityPanel" type="PanelContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid" unique_id=1201085154]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AccessibilityVBox" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel" unique_id=2067555507]
+layout_mode = 2
+
+[node name="AccessibilityHeading" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel/AccessibilityVBox" unique_id=858943701]
+layout_mode = 2
+text = "Other"
+
+[node name="TextSpeedRow" type="VBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel/AccessibilityVBox" unique_id=1661531893]
+layout_mode = 2
+
+[node name="TextSpeedLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel/AccessibilityVBox/TextSpeedRow" unique_id=1534140974]
+layout_mode = 2
+text = "Text Speed"
+
+[node name="TextSpeedSlider" type="HSlider" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel/AccessibilityVBox/TextSpeedRow" unique_id=970547546]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DialogueSoundsRow" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel/AccessibilityVBox" unique_id=744437173]
+layout_mode = 2
+
+[node name="DialogueSoundsLabel" type="Label" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel/AccessibilityVBox/DialogueSoundsRow" unique_id=1838898747]
+layout_mode = 2
+text = "Dialogue Sounds"
+
+[node name="DialogueSoundsToggle" type="CheckButton" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox/Pages/SettingsPage/SettingsScroll/SettingsGrid/AccessibilityPanel/AccessibilityVBox/DialogueSoundsRow" unique_id=1511369578]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="JournalRoot/JournalAnimatedRoot/JournalPanel/JournalMargin/JournalVBox" unique_id=2038363057]
+layout_mode = 2
+
+[node name="JournalAudio" type="AudioStreamPlayer" parent="." unique_id=301627592]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="PageAudio" type="AudioStreamPlayer" parent="." unique_id=765519075]
+unique_name_in_owner = true
+bus = &"SFX"

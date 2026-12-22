@@ -1,0 +1,48 @@
+# liz.dialogue
+
+~ start
+
+if GameState.is_favour_completed(npc_favour_id):
+	% Liz: Kit, my darling, sit down, you're the only one in here who's done a day's work.
+	% Liz: I'll glue that key to his hand if he loses it one more time.
+	% Liz: Gary lost the van once, you know. The whole van. We found it in the pub car park of the next village over, so at least he'd parked it properly.
+	=> END
+
+if GameState.is_favour_active(npc_favour_id):
+	Liz: Are you still on the lookout for the key? Gary said he lost it in the station. He'll have been on the platform bench or round it somewhere.
+
+	- Got it!
+		if GameState.has_favour_progress(npc_favour_id, "cellar_key_found"):
+			Liz: [#portrait=happy] Oh, you are a star. Honestly, he'd lose his head if it wasn't attached to his shoulders.
+			Liz: Here, that's for you, and I'll thank you not to tell Gary how much. He'll want to know why he doesn't get paid like that.
+			$> GameState.complete_favour(npc_favour_id)
+			$> GameState.remove_item(&"cellar_key")
+			Kit: Are you going to put it somewhere safe?
+			Liz: If I had any right mind, I'd glue it to his hand.
+			=> END
+		else:
+			Liz: Is that so? Give us it here, then.
+			Kit: ...I haven't actually found it. I just wanted to say something encouraging.
+			Liz: Well, it was very well delivered. Go on, be a good lad and go and look for us.
+			=> END
+
+	- Still looking.
+		Liz: Take your time, it'll be his funeral for losing it anyway.
+		=> END
+
+Liz: Evening, Kit, my darling. Not seen you here for a while.
+Kit: Hello! I've just come back to the village for a bit so I thought I'd drop in. Is Gary around?
+Liz: He's just down the hallway at the minute. He's locked us out of the cellar and I've got a delivery of barrels coming soon, and the old ones are all empty, so unless people fancy a pint of rain water we've got a problem. 
+Liz: I'd go for it myself but I've got this delivery to wait for, and I can't leave the bar with Gary in the state he's in.
+
+- Can I help?
+	Liz: Would you, love? Gary says he left the key at the station, on the platform bench, and he's very sure about it, which in my experience means it'll be nowhere near there. But it's the only lead we've got, so I'd be grateful if you'd have a look.
+	Kit: What does the key look like?
+	Liz: It's a big gold one, with the name of the pub tagged on it. You'll know it when you see it.
+	Kit: [#portrait=happy] Okay, I'll go and look.
+	$> GameState.start_favour(npc_favour_id)
+	=> END
+
+- Sounds like a Gary problem.
+	Liz: It is, love, but I've got to live with it too, so I thought I'd ask.
+	=> END

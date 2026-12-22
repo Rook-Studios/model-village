@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://cf06r58x11r1f"]
+
+[ext_resource type="Script" uid="uid://b1t8qfni1hw71" path="res://scripts/characters/SCR_player_controller.gd" id="1_xbjtl"]
+[ext_resource type="Script" uid="uid://bkd6djw8wkph5" path="res://scripts/characters/SCR_player_animation.gd" id="2_5d4iv"]
+[ext_resource type="PackedScene" uid="uid://daefp5gqisff5" path="res://assets/models/characters/kit/GOJ_kit.glb" id="2_xhsta"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6507b"]
+radius = 0.35
+height = 1.6161133
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5d4iv"]
+animation = &"ANIM_fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7vwee"]
+animation = &"ANIM_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cjkvt"]
+animation = &"ANIM_jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8ob3j"]
+animation = &"ANIM_stand"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h6pht"]
+animation = &"ANIM_walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_56qtp"]
+animation = &"ANIM_whack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uw0u3"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5d4iv"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7vwee"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cjkvt"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8ob3j"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h6pht"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jddnk"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y5xpm"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wmskj"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jhws1"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6ksoj"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4uev6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_np3p3"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f2e1s"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_glvvb"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dne0v"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nnsnj"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vo4le"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_56qtp"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ubfgw"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1ca2v"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tdt18"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rrcdt"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3k7jp"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5d4iv"]
+states/ANIM_fall/node = SubResource("AnimationNodeAnimation_5d4iv")
+states/ANIM_fall/position = Vector2(516.8, 215.59999)
+states/ANIM_idle/node = SubResource("AnimationNodeAnimation_7vwee")
+states/ANIM_idle/position = Vector2(504.8, 25.519989)
+states/ANIM_jump/node = SubResource("AnimationNodeAnimation_cjkvt")
+states/ANIM_jump/position = Vector2(505.59998, 114.000015)
+states/ANIM_stand/node = SubResource("AnimationNodeAnimation_8ob3j")
+states/ANIM_stand/position = Vector2(342.4, 94)
+states/ANIM_walk/node = SubResource("AnimationNodeAnimation_h6pht")
+states/ANIM_walk/position = Vector2(724.80005, 93.136)
+states/ANIM_whack/node = SubResource("AnimationNodeAnimation_56qtp")
+states/ANIM_whack/position = Vector2(490.2, -72.68001)
+transitions = ["Start", "ANIM_stand", SubResource("AnimationNodeStateMachineTransition_uw0u3"), "ANIM_stand", "ANIM_idle", SubResource("AnimationNodeStateMachineTransition_5d4iv"), "ANIM_idle", "ANIM_stand", SubResource("AnimationNodeStateMachineTransition_7vwee"), "ANIM_idle", "ANIM_walk", SubResource("AnimationNodeStateMachineTransition_cjkvt"), "ANIM_stand", "ANIM_jump", SubResource("AnimationNodeStateMachineTransition_8ob3j"), "ANIM_walk", "ANIM_jump", SubResource("AnimationNodeStateMachineTransition_h6pht"), "ANIM_idle", "ANIM_jump", SubResource("AnimationNodeStateMachineTransition_jddnk"), "ANIM_jump", "ANIM_fall", SubResource("AnimationNodeStateMachineTransition_y5xpm"), "ANIM_fall", "ANIM_stand", SubResource("AnimationNodeStateMachineTransition_wmskj"), "ANIM_fall", "ANIM_walk", SubResource("AnimationNodeStateMachineTransition_jhws1"), "ANIM_jump", "ANIM_walk", SubResource("AnimationNodeStateMachineTransition_6ksoj"), "ANIM_jump", "ANIM_stand", SubResource("AnimationNodeStateMachineTransition_4uev6"), "ANIM_stand", "ANIM_whack", SubResource("AnimationNodeStateMachineTransition_np3p3"), "ANIM_whack", "ANIM_stand", SubResource("AnimationNodeStateMachineTransition_f2e1s"), "ANIM_whack", "ANIM_idle", SubResource("AnimationNodeStateMachineTransition_glvvb"), "ANIM_idle", "ANIM_whack", SubResource("AnimationNodeStateMachineTransition_dne0v"), "ANIM_walk", "ANIM_whack", SubResource("AnimationNodeStateMachineTransition_nnsnj"), "ANIM_whack", "ANIM_walk", SubResource("AnimationNodeStateMachineTransition_vo4le"), "ANIM_jump", "ANIM_whack", SubResource("AnimationNodeStateMachineTransition_56qtp"), "ANIM_whack", "ANIM_jump", SubResource("AnimationNodeStateMachineTransition_ubfgw"), "ANIM_fall", "ANIM_whack", SubResource("AnimationNodeStateMachineTransition_1ca2v"), "ANIM_whack", "ANIM_fall", SubResource("AnimationNodeStateMachineTransition_tdt18"), "ANIM_stand", "ANIM_walk", SubResource("AnimationNodeStateMachineTransition_rrcdt"), "ANIM_walk", "ANIM_stand", SubResource("AnimationNodeStateMachineTransition_3k7jp")]
+graph_offset = Vector2(-25, -105)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xbjtl"]
+size = Vector3(1.2, 1, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5d4iv"]
+size = Vector3(1, 1.4408569, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=950184806]
+collision_layer = 2
+collision_mask = 5
+floor_constant_speed = true
+floor_snap_length = 0.25
+platform_on_leave = 2
+platform_floor_layers = 4294967041
+script = ExtResource("1_xbjtl")
+walk_speed = 5.5
+run_speed = 9.0
+dive_speed = 11.0
+dive_vertical_velocity = -0.5
+controller_camera_response = 2.5
+controller_camera_acceleration = 8.0
+controller_camera_deceleration = 6.0
+hit_impulse = 6.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=751097111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04194337, 0)
+shape = SubResource("CapsuleShape3D_6507b")
+
+[node name="VisualPivot" type="Node3D" parent="." unique_id=463236796 node_paths=PackedStringArray("player", "animation_tree")]
+script = ExtResource("2_5d4iv")
+player = NodePath("..")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="VisualPivot" unique_id=218617531]
+root_node = NodePath("../GOJ_kit")
+callback_mode_process = 0
+tree_root = SubResource("AnimationNodeStateMachine_5d4iv")
+anim_player = NodePath("../GOJ_kit/AnimationPlayer")
+
+[node name="GOJ_kit" parent="VisualPivot" unique_id=914660073 instance=ExtResource("2_xhsta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.82403445, 0)
+
+[node name="Skeleton3D" parent="VisualPivot/GOJ_kit/RIG_main" parent_id_path=PackedInt32Array(914660073, 410246847) index="0" unique_id=415930713]
+bones/3/position = Vector3(-0.39898703, 0.5316795, 0.005527727)
+bones/3/rotation = Quaternion(0.6830127, -0.1830127, -0.68301266, -0.18301274)
+bones/4/rotation = Quaternion(0.024139097, -0.32156006, -0.40041852, 0.85771877)
+bones/5/position = Vector3(0.39898703, 0.5316795, 0.005527727)
+bones/5/rotation = Quaternion(0.6830127, 0.1830127, 0.68301266, -0.18301274)
+bones/6/rotation = Quaternion(0.024139097, 0.32156006, 0.40041852, 0.85771877)
+bones/6/scale = Vector3(0.99999994, 0.9999999, 0.9999999)
+bones/7/position = Vector3(-0.30970687, -0.22034286, 0.06651263)
+bones/8/position = Vector3(0.30970687, -0.22034286, 0.06651263)
+bones/9/rotation = Quaternion(0.6420494, -6.3975074e-07, -5.35765e-07, 0.76666343)
+bones/10/rotation = Quaternion(-0.3336936, -3.8524826e-12, 5.569099e-07, 0.9426816)
+bones/11/rotation = Quaternion(-0.35474202, -1.3369034e-13, 5.920395e-07, 0.93496424)
+
+[node name="InteractionArea" type="Area3D" parent="VisualPivot" unique_id=249223738]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualPivot/InteractionArea" unique_id=1111291686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040283203, 0, -0.73236084)
+shape = SubResource("BoxShape3D_xbjtl")
+
+[node name="WhackArea" type="Area3D" parent="VisualPivot" unique_id=1422993247]
+collision_layer = 0
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualPivot/WhackArea" unique_id=1727504728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.050628662, -0.7744186)
+shape = SubResource("BoxShape3D_5d4iv")
+
+[node name="GroundCheck" type="RayCast3D" parent="." unique_id=650626644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="InteractionPromptOrigin" type="Marker3D" parent="." unique_id=439407898]
+
+[node name="CameraYaw" type="Node3D" parent="." unique_id=1958980768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[node name="CameraPitch" type="Node3D" parent="CameraYaw" unique_id=1707727727]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraYaw/CameraPitch" unique_id=2064235461]
+spring_length = 4.5
+margin = 0.15
+
+[node name="Camera3D" type="Camera3D" parent="CameraYaw/CameraPitch/SpringArm3D" unique_id=333635052]
+fov = 65.0
+
+[editable path="VisualPivot/GOJ_kit"]

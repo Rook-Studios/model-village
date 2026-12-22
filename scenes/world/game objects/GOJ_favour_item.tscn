@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d23mvt2ps7s6n"]
+
+[ext_resource type="Script" uid="uid://rpr5q1qkstfi" path="res://scripts/interactions/SCR_favour_item.gd" id="1_ur6wn"]
+[ext_resource type="PackedScene" uid="uid://b2nr331nvovha" path="res://assets/models/game objects/GOJ_money_5.glb" id="2_kub77"]
+[ext_resource type="AudioStream" uid="uid://c288uchsy5chg" path="res://assets/audio/sfx/SFX_ding.ogg" id="3_31qmg"]
+[ext_resource type="AudioStream" uid="uid://cp8nx64pkslfx" path="res://assets/audio/sfx/SFX_pop.ogg" id="4_31qmg"]
+[ext_resource type="Texture2D" uid="uid://blg7a5kkni62l" path="res://assets/textures/environment/TEX_glow.png" id="5_4fgbb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ur6wn"]
+radius = 0.75
+
+[node name="GOJ_favour_item" type="Area3D" unique_id=1856612014]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_ur6wn")
+model_scene = ExtResource("2_kub77")
+interaction_text = "Pick up"
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=419358256]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1762028300]
+shape = SubResource("SphereShape3D_ur6wn")
+
+[node name="PickupSound" type="AudioStreamPlayer3D" parent="." unique_id=1168508200]
+stream = ExtResource("3_31qmg")
+
+[node name="PickupSound2" type="AudioStreamPlayer3D" parent="." unique_id=1344077360]
+stream = ExtResource("4_31qmg")
+
+[node name="GlowSprite" type="Sprite3D" parent="." unique_id=1382227605]
+transform = Transform3D(6.3314147, 0, 0, 0, -2.6532933e-07, 2.9999998, 0, -6.070028, -1.3113416e-07, 0, -0.11352309, 0)
+modulate = Color(1, 0.91764706, 0.4509804, 0.19607843)
+texture = ExtResource("5_4fgbb")

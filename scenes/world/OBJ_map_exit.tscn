@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ba21cwgdptn6j"]
+
+[ext_resource type="Script" uid="uid://b0hbbfi0vlg4c" path="res://scripts/world/SCR_map_exit.gd" id="1_06dae"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uicqe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_06dae"]
+
+[node name="MapExit" type="Area3D" unique_id=259572638]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_06dae")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1112871094]
+shape = SubResource("BoxShape3D_uicqe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1471443285]
+mesh = SubResource("BoxMesh_06dae")

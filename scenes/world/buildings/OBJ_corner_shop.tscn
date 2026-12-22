@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dfvuo4qhs283k"]
+
+[ext_resource type="PackedScene" uid="uid://cv5pgsl5jthik" path="res://assets/models/buildings/OBJ_corner_shop.glb" id="1_grln0"]
+
+[node name="OBJ_corner_shop" unique_id=605967062 instance=ExtResource("1_grln0")]

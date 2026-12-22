@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bpn3hpcksf1ei"]
+
+[ext_resource type="Script" uid="uid://ddant0v4poo0r" path="res://scripts/ui/SCR_interaction_prompt.gd" id="1_y1r65"]
+
+[node name="UI_InteractionPrompt" type="Control" unique_id=283908493]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_y1r65")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1213673119]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1175019982]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=770221006]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="InputLabel" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=41930000]
+layout_mode = 2
+text = "[E]"
+
+[node name="ActionLabel" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=919454045]
+layout_mode = 2
+text = "Interact"

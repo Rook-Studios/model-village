@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://oftwo56dflny"]
+
+[ext_resource type="PackedScene" uid="uid://blwjao8eied68" path="res://assets/models/environment/MAP_main.glb" id="1_w7a7l"]
+[ext_resource type="Shader" uid="uid://140yah142s26" path="res://resources/shaders/vertex_paint.gdshader" id="2_exkks"]
+[ext_resource type="Texture2D" uid="uid://bs52835kt6kxk" path="res://assets/textures/environment/TEX_mud.png" id="3_w7a7l"]
+[ext_resource type="Texture2D" uid="uid://dwcwjwoajsi23" path="res://assets/textures/environment/TEX_snow.png" id="4_r08gj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_txnt1"]
+render_priority = 0
+shader = ExtResource("2_exkks")
+shader_parameter/snow_texture = ExtResource("4_r08gj")
+shader_parameter/mud_texture = ExtResource("3_w7a7l")
+
+[node name="MAP_main" unique_id=1185889597 instance=ExtResource("1_w7a7l")]
+
+[node name="GEO_terrain" parent="." index="0" unique_id=1948079432]
+surface_material_override/0 = SubResource("ShaderMaterial_txnt1")

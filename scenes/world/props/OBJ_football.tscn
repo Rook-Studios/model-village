@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bkryj73hgse64"]
+
+[ext_resource type="PackedScene" uid="uid://cjrnskcsqdn12" path="res://assets/models/props/OBJ_football.glb" id="1_gb01k"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gb01k"]
+friction = 0.9
+bounce = 0.25
+
+[node name="OBJ_football" unique_id=805180937 instance=ExtResource("1_gb01k")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+
+[node name="GEO_football" parent="." index="0" unique_id=378256559]
+mass = 0.35
+physics_material_override = SubResource("PhysicsMaterial_gb01k")

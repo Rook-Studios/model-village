@@ -1,0 +1,13 @@
+~ start
+
+Kit: Well, here we are. It's nice to be back home.
+$> start_train_departure()
+Kit: Now, where did I put my wallet?
+
+Kit: Hang on... did I leave it on the train?
+Kit: Wait! My money!
+$> wait_for_train_departure()
+Kit: ...fantastic.
+Kit: What am I gonna do now? I needed that money... suppose I'll have to get it another way.
+
+=> END

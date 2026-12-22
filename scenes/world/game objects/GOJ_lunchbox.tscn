@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://vjxodxmpio6t"]
+
+[ext_resource type="Script" uid="uid://c6sgyk66td82o" path="res://scripts/interactions/SCR_lunchbox_interactable.gd" id="1_jg3br"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jg3br"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qpl2u"]
+
+[node name="GOJ_lunchbox" type="Area3D" unique_id=1011629727]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_jg3br")
+interaction_text = "Pick Up"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1866841050]
+shape = SubResource("BoxShape3D_jg3br")
+
+[node name="LunchboxModel" type="MeshInstance3D" parent="." unique_id=1146412839]
+mesh = SubResource("BoxMesh_qpl2u")

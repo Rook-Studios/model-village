@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c0fg6v8r1w3t8"]
+
+[ext_resource type="Script" uid="uid://btnvytytn1f28" path="res://scripts/interactions/SCR_npc.gd" id="1_up8oe"]
+[ext_resource type="Script" uid="uid://nc742x86cd58" path="res://scripts/interactions/SCR_npc_interactable.gd" id="2_kmtj6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yk7iq"]
+size = Vector3(1, 1.810791, 1.1792603)
+
+[node name="GOJ_npc" type="Node3D" unique_id=854571744]
+script = ExtResource("1_up8oe")
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=640845925]
+
+[node name="NPCInteractable" type="Area3D" parent="." unique_id=1886016644]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("2_kmtj6")
+metadata/_custom_type_script = "uid://nc742x86cd58"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCInteractable" unique_id=69671557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4053955, 0.40951538)
+shape = SubResource("BoxShape3D_yk7iq")

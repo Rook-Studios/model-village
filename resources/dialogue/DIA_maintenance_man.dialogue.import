@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dve5oaaxqlwgh"
+path="res://.godot/imported/DIA_maintenance_man.dialogue-f423744dd5cb278d7e5896b492b05d06.tres"
+
+[deps]
+
+source_file="res://resources/dialogue/DIA_maintenance_man.dialogue"
+dest_files=["res://.godot/imported/DIA_maintenance_man.dialogue-f423744dd5cb278d7e5896b492b05d06.tres"]
+
+[params]
+
+defaults=true

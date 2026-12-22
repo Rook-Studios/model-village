@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dc4iymi1smj1a"]
+
+[ext_resource type="PackedScene" uid="uid://dgp245mf08xmm" path="res://assets/models/buildings/OBJ_community_centre.glb" id="1_wbylt"]
+
+[node name="OBJ_community_centre" unique_id=476037043 instance=ExtResource("1_wbylt")]

@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bf1l65552pc0x"]
+
+[ext_resource type="Theme" uid="uid://1twlfpukgswc" path="res://resources/ui_themes/UI_theme_main.tres" id="1_8fhmj"]
+[ext_resource type="Script" uid="uid://phedgflhmyw5" path="res://scripts/ui/SCR_journal.gd" id="1_fktkr"]
+
+[node name="UI_Journal" type="Control" unique_id=989794470]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_8fhmj")
+script = ExtResource("1_fktkr")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1574461549]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.16862746, 0.16862746, 0.7294118)
+
+[node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=1701770893]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer" unique_id=1035401014]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Background/MarginContainer/VBoxContainer" unique_id=1065157353]
+layout_mode = 2
+text = "Journal"
+
+[node name="Separator" type="HSeparator" parent="Background/MarginContainer/VBoxContainer" unique_id=753454147]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=2042819182]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FavourList" type="VBoxContainer" parent="Background/MarginContainer/VBoxContainer/ScrollContainer" unique_id=826341381]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActiveHeading" type="Label" parent="Background/MarginContainer/VBoxContainer/ScrollContainer/FavourList" unique_id=578034925]
+layout_mode = 2
+
+[node name="ActiveFavours" type="VBoxContainer" parent="Background/MarginContainer/VBoxContainer/ScrollContainer/FavourList" unique_id=109019750]
+layout_mode = 2
+
+[node name="CompletedHeading" type="Label" parent="Background/MarginContainer/VBoxContainer/ScrollContainer/FavourList" unique_id=822554538]
+layout_mode = 2
+
+[node name="CompletedFavours" type="VBoxContainer" parent="Background/MarginContainer/VBoxContainer/ScrollContainer/FavourList" unique_id=1030064599]
+layout_mode = 2
+
+[node name="CloseHint" type="Label" parent="Background/MarginContainer/VBoxContainer" unique_id=1556719853]
+layout_mode = 2
+text = "Press Esc. to close"
